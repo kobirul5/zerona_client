@@ -3,109 +3,186 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
+import {
+  NAV_LINKS,
+  NEW_SEASON_PRODUCTS,
+} from "@/components/home/data/furnitureData";
+import { LUXURY_EASE } from "@/components/home/motion/variants";
 import NavbarActions from "./NavbarActions";
 
-const NAV_LINKS = [
-  { label: "Coming Soon", href: "/coming-soon" },
-];
-
 interface NavbarProps {
-  variant?: "light" | "dark";
+  variant?: "transparent" | "light" | "dark";
 }
 
-export default function Navbar({ variant = "light" }: NavbarProps) {
+export default function Navbar({ variant = "transparent" }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 24);
-    };
+    if (variant !== "transparent") return;
+    const onScroll = () => setIsScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [variant]);
 
   const isDarkSurface = variant === "dark";
+  const isTransparentHero = variant === "transparent" && !isScrolled;
+  const isLightText = isDarkSurface || isTransparentHero;
 
   const headerTone = isDarkSurface
-    ? "bg-[#000000]/90 border-b border-white/10 backdrop-blur-xl"
-      : isScrolled
-        ? "bg-white/90 border-b border-[#087ef5]/10 backdrop-blur-xl shadow-[0_8px_30px_rgba(8,126,245,0.06)]"
-      : "bg-transparent";
+    ? "border-b border-white/10 bg-[#000000]/90 backdrop-blur-xl"
+    : isTransparentHero
+      ? "bg-gradient-to-b from-black/45 via-black/20 to-transparent"
+      : "border-b border-neutral-200/80 bg-white/95 backdrop-blur-md shadow-[0_6px_24px_rgba(0,0,0,0.04)]";
 
-  const linkHoverTone = isDarkSurface
-    ? "text-[#fdf2ea]/80 hover:text-white"
-    : "text-[#586575] hover:text-[#087ef5]";
+  const linkTone = isLightText
+    ? "text-white/85 hover:text-white"
+    : "text-[#4A4843] hover:text-[#1A1A1A]";
+
+  const filteredProducts = query.trim()
+    ? NEW_SEASON_PRODUCTS.filter((item) =>
+        item.name.toLowerCase().includes(query.trim().toLowerCase()),
+      )
+    : NEW_SEASON_PRODUCTS.slice(0, 4);
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${headerTone}`}
     >
-      <div className="mx-auto flex h-[92px] w-[min(1240px,calc(100%-64px))] items-center justify-between max-[620px]:h-16 max-[620px]:w-[calc(100%-40px)]">
-        <Link
-          href="/"
-          className="inline-flex items-center transition-opacity hover:opacity-80"
-          aria-label="Solenzé home"
+      <div className="mx-auto grid h-16 w-full max-w-[1380px] grid-cols-[1fr_auto] items-center px-5 sm:h-[76px] sm:px-8 md:grid-cols-[1fr_auto_1fr] lg:px-12">
+        {/* Left Navigation Links */}
+        <nav
+          aria-label="Primary"
+          className="hidden items-center gap-6 md:flex lg:gap-8"
         >
-          <span
-            className={`font-serif text-[24px] leading-none font-semibold tracking-[0.035em] max-[620px]:text-[20px] ${isDarkSurface ? "text-white" : "text-[#111113]"}`}
-          >
-            SOLENZÉ
-          </span>
-        </Link>
-
-        <nav aria-label="Primary" className="mx-auto hidden items-center gap-[clamp(25px,3vw,48px)] md:flex">
-          {NAV_LINKS.map((item) => <Link key={item.label} href={item.href} className={`text-xs font-medium tracking-wide transition-colors ${linkHoverTone}`}>{item.label}</Link>)}
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className={`text-xs font-normal tracking-[0.04em] transition-colors ${linkTone}`}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
-        {/* Right Actions */}
+        {/* Centered Brand Wordmark */}
+        <Link
+          href="/"
+          aria-label="ZERONA home"
+          className={`justify-self-start font-serif text-xl font-medium tracking-[0.2em] uppercase transition-colors md:justify-self-center sm:text-2xl ${
+            isLightText ? "text-white" : "text-[#1A1A1A]"
+          }`}
+        >
+          ZERONA
+        </Link>
+
+        {/* Right Icons */}
         <NavbarActions
-          isDarkSurface={isDarkSurface}
+          isLightText={isLightText}
+          isSearchOpen={isSearchOpen}
           isMobileMenuOpen={isMobileMenuOpen}
-          onToggleMobileMenu={() => setIsMobileMenuOpen((prev) => !prev)}
-          fintech
+          onToggleSearch={() => {
+            setIsMobileMenuOpen(false);
+            setIsSearchOpen((prev) => !prev);
+          }}
+          onToggleMobileMenu={() => {
+            setIsSearchOpen(false);
+            setIsMobileMenuOpen((prev) => !prev);
+          }}
         />
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Inline Search Dropdown */}
       <AnimatePresence>
-        {isMobileMenuOpen && (
+        {isSearchOpen && (
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: LUXURY_EASE }}
+            className="border-t border-neutral-200 bg-white px-5 py-5 text-[#1A1A1A] shadow-lg sm:px-8 lg:px-12"
+            role="search"
+          >
+            <div className="mx-auto max-w-[680px]">
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search chairs, tables, storage..."
+                aria-label="Search furniture catalog"
+                autoFocus
+                className="w-full border-b border-neutral-300 bg-transparent py-2.5 text-sm text-[#1A1A1A] placeholder:text-neutral-400 focus:border-[#1A1A1A] focus:outline-none"
+              />
+              <ul className="mt-3 grid grid-cols-1 gap-1 sm:grid-cols-2">
+                {filteredProducts.length > 0 ? (
+                  filteredProducts.map((product) => (
+                    <li key={product.id}>
+                      <Link
+                        href="#new-season"
+                        onClick={() => setIsSearchOpen(false)}
+                        className="flex items-center justify-between px-1 py-2 text-xs text-neutral-600 transition-colors hover:text-[#1A1A1A]"
+                      >
+                        <span>{product.name}</span>
+                        <span className="font-medium text-[#1A1A1A]">
+                          ${product.price.toFixed(2)}
+                        </span>
+                      </Link>
+                    </li>
+                  ))
+                ) : (
+                  <li className="px-1 py-2 text-xs text-neutral-500">
+                    No matching pieces found.
+                  </li>
+                )}
+              </ul>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.nav
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
-            className={`absolute top-[68px] right-5 left-5 z-50 mx-0 mb-4 overflow-hidden rounded-2xl border p-4 shadow-xl backdrop-blur-xl md:hidden ${
+            transition={{ duration: 0.24, ease: LUXURY_EASE }}
+            aria-label="Mobile navigation"
+            className={`border-b px-5 pb-6 pt-3 backdrop-blur-xl md:hidden ${
               isDarkSurface
-                ? "border-white/15 bg-[#000000]/95 text-[#fdf2ea]"
-                : "border-[#087ef5]/15 bg-white/98 text-[#23364b]"
+                ? "border-white/10 bg-black/95 text-white"
+                : "border-neutral-200 bg-white/98 text-[#1A1A1A]"
             }`}
           >
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col">
               {NAV_LINKS.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                  className={`border-b py-3.5 text-sm transition-colors ${
                     isDarkSurface
-                      ? "hover:bg-white/10"
-                      : "hover:bg-[#087ef5]/8"
+                      ? "border-white/10 text-white/85 hover:text-white"
+                      : "border-neutral-100 text-neutral-700 hover:text-[#1A1A1A]"
                   }`}
                 >
                   {item.label}
                 </Link>
               ))}
               <Link
-                href="/login"
+                href="/coming-soon"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="mt-2 inline-flex items-center justify-center rounded-full bg-[#087ef5] px-5 py-2.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-[#0567ca]"
+                className="mt-4 inline-flex items-center justify-center bg-[#1A1A1A] px-5 py-3 text-xs font-medium tracking-[0.12em] text-white uppercase transition-colors hover:bg-neutral-800"
               >
-                Login
+                Account
               </Link>
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

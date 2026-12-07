@@ -1,54 +1,106 @@
-import Link from "next/link";
+"use client";
 
-const FOOTER_COLUMNS = [
-  {
-    heading: "Product",
-    links: [
-      { label: "Coming soon", href: "/coming-soon" },
-    ],
-  },
-  {
-    heading: "Company",
-    links: [
-      { label: "About us", href: "/coming-soon" },
-      { label: "Careers", href: "/coming-soon" },
-      { label: "Journal", href: "/coming-soon" },
-    ],
-  },
-  {
-    heading: "Support",
-    links: [
-      { label: "Help center", href: "/coming-soon" },
-      { label: "FAQs", href: "/coming-soon" },
-      { label: "Contact us", href: "mailto:hello@solenze.example" },
-    ],
-  },
-];
+import { useState } from "react";
+import { motion } from "motion/react";
+import {
+  DEFAULT_VIEWPORT,
+  fadeUp,
+  staggerContainer,
+} from "@/components/home/motion/variants";
 
 export default function FooterColumns() {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  function handleSubscribe(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail("");
+    setTimeout(() => setSubscribed(false), 4000);
+  }
+
   return (
-    <div className="grid grid-cols-[1.8fr_1fr_1fr_1fr] gap-10 py-[58px] pb-[45px] max-[850px]:gap-6 max-[620px]:grid-cols-2 max-[620px]:gap-x-5 max-[620px]:gap-y-8 max-[620px]:py-[42px] max-[620px]:pb-8">
-      <div className="max-[620px]:col-span-full">
-        <Link href="/coming-soon" className="inline-flex items-center transition-opacity hover:opacity-80" aria-label="Solenzé home">
-          <span className="font-serif text-[26px] leading-none font-semibold tracking-[0.035em] text-[#111113]">SOLENZÉ</span>
-        </Link>
-        <p className="my-4 text-[11px] leading-[1.65] text-[#788594] max-[620px]:my-3">Your money, in good hands.<br />A secure digital wallet for everyday life.</p>
-        <div className="flex gap-[9px]">
-          <a className="grid size-8 place-items-center rounded-full border border-[#e0e6ec] text-[11px] font-bold text-[#425166]" href="/coming-soon" aria-label="Instagram">ig</a>
-          <a className="grid size-8 place-items-center rounded-full border border-[#e0e6ec] text-[11px] font-bold text-[#425166]" href="/coming-soon" aria-label="LinkedIn">in</a>
-          <a className="grid size-8 place-items-center rounded-full border border-[#e0e6ec] text-[11px] font-bold text-[#425166]" href="/coming-soon" aria-label="X">𝕏</a>
-        </div>
-      </div>
-      {FOOTER_COLUMNS.map((column) => (
-        <div key={column.heading}>
-          <h3 className="my-[5px] mb-[19px] text-[13px] font-semibold">{column.heading}</h3>
-          <ul className="m-0 list-none p-0 text-[10px] text-[#788594]">
-            {column.links.map((link) => (
-              <li className="mt-[13px] first:mt-0" key={link.label}><Link className="transition-colors hover:text-[#087ef5]" href={link.href}>{link.label}</Link></li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
+    <motion.div
+      variants={staggerContainer(0.08, 0.05)}
+      initial="hidden"
+      whileInView="visible"
+      viewport={DEFAULT_VIEWPORT}
+      className="grid grid-cols-1 gap-8 py-12 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.35fr] lg:gap-10 lg:py-16"
+    >
+      <motion.div variants={fadeUp}>
+        <h3 className="text-[11px] font-semibold tracking-[0.14em] text-[#1A1A1A] uppercase">
+          Location
+        </h3>
+        <p className="mt-3 text-xs leading-relaxed text-[#6E6C68]">
+          742 Mercer Street, Suite 4B
+          <br />
+          SoHo, New York, NY 10013
+        </p>
+      </motion.div>
+
+      <motion.div variants={fadeUp}>
+        <h3 className="text-[11px] font-semibold tracking-[0.14em] text-[#1A1A1A] uppercase">
+          Contact
+        </h3>
+        <p className="mt-3 text-xs leading-relaxed text-[#6E6C68]">
+          <a
+            href="tel:+12125550194"
+            className="transition-colors hover:text-[#1A1A1A]"
+          >
+            +1 (212) 555-0194
+          </a>
+          <br />
+          Mon – Sat, 10am – 7pm EST
+        </p>
+      </motion.div>
+
+      <motion.div variants={fadeUp}>
+        <h3 className="text-[11px] font-semibold tracking-[0.14em] text-[#1A1A1A] uppercase">
+          Email
+        </h3>
+        <p className="mt-3 text-xs leading-relaxed text-[#6E6C68]">
+          <a
+            href="mailto:concierge@zerona.studio"
+            className="transition-colors hover:text-[#1A1A1A]"
+          >
+            concierge@zerona.studio
+          </a>
+          <br />
+          <a
+            href="mailto:press@zerona.studio"
+            className="transition-colors hover:text-[#1A1A1A]"
+          >
+            press@zerona.studio
+          </a>
+        </p>
+      </motion.div>
+
+      <motion.div variants={fadeUp}>
+        <h3 className="text-[11px] font-semibold tracking-[0.14em] text-[#1A1A1A] uppercase">
+          Stay Connected
+        </h3>
+        <form
+          onSubmit={handleSubscribe}
+          className="mt-3 flex w-full max-w-md items-stretch border border-neutral-300 bg-white focus-within:border-[#1A1A1A]"
+        >
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="Enter your email"
+            aria-label="Email address for newsletter"
+            className="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-xs text-[#1A1A1A] placeholder:text-neutral-400 focus:outline-none"
+          />
+          <button
+            type="submit"
+            className="shrink-0 bg-[#1A1A1A] px-5 py-2.5 text-[10px] font-medium tracking-[0.14em] text-white uppercase transition-colors hover:bg-neutral-800"
+          >
+            {subscribed ? "Joined" : "Subscribe"}
+          </button>
+        </form>
+      </motion.div>
+    </motion.div>
   );
 }
