@@ -44,12 +44,8 @@ export default function NewSeason() {
           viewport={DEFAULT_VIEWPORT}
           className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
         >
-          {NEW_SEASON_PRODUCTS.map((product, index) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              highlighted={index === 0}
-            />
+          {NEW_SEASON_PRODUCTS.map((product) => (
+            <ProductCard key={product.id} product={product} />
           ))}
         </motion.div>
       </div>
