@@ -22,7 +22,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <motion.article
       variants={fadeUp}
-      className="group flex flex-col bg-[#F4F2EF] transition-colors duration-300 hover:bg-[#D5D3CF]"
+      className="group flex flex-col bg-[#F2EDE7] transition-colors duration-300 hover:bg-[#E5DED5]"
     >
       <div className="relative aspect-[4/3.6] w-full overflow-hidden">
         <Image
