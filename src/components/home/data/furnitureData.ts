@@ -9,6 +9,7 @@ export interface CollectionItem {
   image: string;
   alt: string;
   href: string;
+  cropTop?: boolean;
 }
 
 export interface ProductItem {
@@ -18,6 +19,7 @@ export interface ProductItem {
   category: string;
   image: string;
   alt: string;
+  cutout?: boolean;
 }
 
 export interface ShowcaseHotspot {
@@ -62,18 +64,16 @@ export const HERO_DATA = {
     "Elevate your home with architectural silhouettes, warm organic textures, and heirloom craftsmanship designed for quiet everyday elegance.",
   primaryCta: { label: "Explore Collection", href: "#collections" },
   secondaryCta: { label: "Shop Now", href: "#new-season" },
-  image:
-    "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1800&q=85",
-  alt: "Modern luxury living room with tall grid windows, indoor greenery, and tailored neutral sectional sofa",
+  image: "/images/Hero.png",
+  alt: "Modern luxury living room with tall grid windows, indoor greenery, pendant lights, and neutral sectional sofa",
 };
 
 export const SIGNATURE_COLLECTIONS: CollectionItem[] = [
   {
     id: "living-room",
     title: "Living Room",
-    image:
-      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1000&q=80",
-    alt: "Tailored living room seating in warm natural light",
+    image: "/images/Group 2.png",
+    alt: "Tailored bouclé armchair and neutral sofa in sunlit living room",
     href: "#new-season",
   },
   {
@@ -87,25 +87,24 @@ export const SIGNATURE_COLLECTIONS: CollectionItem[] = [
   {
     id: "workspace",
     title: "Workspace",
-    image:
-      "https://images.unsplash.com/photo-1652882861109-570be85c2b92?auto=format&fit=crop&w=1000&q=80",
-    alt: "Clean architectural home office desk and sculpted chair",
+    image: "/images/Frame 40.png",
+    alt: "Clean architectural home office desk and sculpted wooden chair",
     href: "#new-season",
+    cropTop: true,
   },
   {
     id: "dining-room",
     title: "Dining Room",
-    image:
-      "https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?auto=format&fit=crop&w=1000&q=80",
-    alt: "Solid wood dining table and minimalist chairs in sunlit space",
+    image: "/images/Frame 39.png",
+    alt: "Round oak dining table with woven rattan dining chairs",
     href: "#new-season",
+    cropTop: true,
   },
   {
     id: "lounge-accent",
     title: "Lounge & Accent",
-    image:
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1000&q=80",
-    alt: "Sculptural modern accent chair in warm minimalist room",
+    image: "/images/Rectangle 14.png",
+    alt: "Velvet upholstered accent chair beside brass bar cart",
     href: "#new-season",
   },
 ];
@@ -113,30 +112,24 @@ export const SIGNATURE_COLLECTIONS: CollectionItem[] = [
 export const FEATURED_CRAFT_SLIDES = [
   {
     id: "craft-1",
-    mainImage:
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=85",
-    mainAlt: "Tailored upholstered accent chair in a rich architectural interior",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1000&q=85",
-    secondaryAlt: "Sculptural curved lounge chair bathed in natural window light",
+    mainImage: "/images/Rectangle 14.png",
+    mainAlt: "Tailored grey velvet accent chair in moody teal architectural room",
+    secondaryImage: "/images/Rectangle 15.png",
+    secondaryAlt: "Sculptural golden-ochre velvet lounge chair beside sheer curtains",
   },
   {
     id: "craft-2",
-    mainImage:
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1200&q=85",
-    mainAlt: "Hand-finished lounge seating crafted from solid timber and bouclé",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=1000&q=85",
-    secondaryAlt: "Refined living space seating with balanced warm proportions",
+    mainImage: "/images/Rectangle 15.png",
+    mainAlt: "Sculptural curved lounge chair crafted in rich velvet upholstery",
+    secondaryImage: "/images/Rectangle 14.png",
+    secondaryAlt: "Upholstered accent chair with brass-tipped tapered timber legs",
   },
   {
     id: "craft-3",
-    mainImage:
-      "https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=1200&q=85",
-    mainAlt: "Crafted seating silhouette with subtle brass and timber joinery",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1000&q=85",
-    secondaryAlt: "Contemporary dining and lounge chair in sunlit studio",
+    mainImage: "/images/Group 2.png",
+    mainAlt: "Tailored bouclé lounge seating paired with minimalist steel side tables",
+    secondaryImage: "/images/Rectangle 21.png",
+    secondaryAlt: "Sunlit living space showcasing balanced neutral sofa proportions",
   },
 ];
 
@@ -147,8 +140,8 @@ export const NEW_SEASON_PRODUCTS: ProductItem[] = [
     price: 495.0,
     category: "Seating",
     image:
-      "https://images.unsplash.com/photo-1580481077494-e3299acae5e2?auto=format&fit=crop&w=900&q=80",
-    alt: "Tufted modern lounge chair with slender dark steel legs",
+      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80",
+    alt: "Tufted modern lounge chair in warm neutral interior",
   },
   {
     id: "marble-bistro-table",
@@ -156,8 +149,8 @@ export const NEW_SEASON_PRODUCTS: ProductItem[] = [
     price: 620.0,
     category: "Tables",
     image:
-      "https://images.unsplash.com/photo-1533779283484-8ed494ef3a3d?auto=format&fit=crop&w=900&q=80",
-    alt: "Round marble and brass-accented coffee table",
+      "https://images.unsplash.com/photo-1549497538-303791108f95?auto=format&fit=crop&w=900&q=80",
+    alt: "Minimalist sculptural accent table and seating",
   },
   {
     id: "sculpted-armchair",
@@ -175,7 +168,7 @@ export const NEW_SEASON_PRODUCTS: ProductItem[] = [
     category: "Storage",
     image:
       "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=900&q=80",
-    alt: "Solid wood three-drawer chest with tapered mid-century legs",
+    alt: "Solid wood cabinet with tapered mid-century legs",
   },
   {
     id: "brass-coffee-table",
@@ -183,24 +176,24 @@ export const NEW_SEASON_PRODUCTS: ProductItem[] = [
     price: 540.0,
     category: "Tables",
     image:
-      "https://images.unsplash.com/photo-1615870216515-4f6a87c87fec?auto=format&fit=crop&w=900&q=80",
-    alt: "Round stone-top coffee table with brushed brass frame",
+      "https://images.unsplash.com/photo-1532372320572-cda25653a26d?auto=format&fit=crop&w=900&q=80",
+    alt: "Low-profile minimalist wood and stone living room table",
   },
   {
     id: "wood-bookshelf",
     name: "Wood Bookshelf",
     price: 690.0,
     category: "Storage",
-    image:
-      "https://images.unsplash.com/photo-1594658069692-491953bc7783?auto=format&fit=crop&w=900&q=80",
+    image: "/images/160394 1.png",
     alt: "Warm natural walnut open three-tier architectural bookshelf",
+    cutout: true,
   },
 ];
 
 export const SHOWCASE_SCENE = {
   image:
     "https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1800&q=85",
-  alt: "Warm draped lounge interior with sculpted chairs and black side tables",
+  alt: "Warm draped lounge interior with sculpted chairs and dark side tables",
 };
 
 export const SHOWCASE_HOTSPOTS: ShowcaseHotspot[] = [
@@ -221,8 +214,8 @@ export const SHOWCASE_HOTSPOTS: ShowcaseHotspot[] = [
     subtitle: "Ebonized solid oak tripod base",
     price: 260,
     image:
-      "https://images.unsplash.com/photo-1533779283484-8ed494ef3a3d?auto=format&fit=crop&w=600&q=80",
-    alt: "Nori black oak round side table",
+      "https://images.unsplash.com/photo-1532372320572-cda25653a26d?auto=format&fit=crop&w=600&q=80",
+    alt: "Nori dark oak round side table",
     xPercent: 37,
     yPercent: 72,
   },
@@ -282,29 +275,25 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gallery-1",
     title: "Curated Sitting Room",
-    image:
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=85",
-    alt: "Warm living room vignette with olive armchair, wooden side table, and soft rug",
+    image: "/images/Rectangle 20.png",
+    alt: "Warm living room vignette with olive armchairs, round coffee table, and sculptural wall art",
   },
   {
     id: "gallery-2",
     title: "Sunlit Open Lounge",
-    image:
-      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85",
-    alt: "Bright contemporary living space with sectional sofa and tall windows",
+    image: "/images/Rectangle 21.png",
+    alt: "Bright contemporary living space with white sectional sofa and tall windows",
   },
   {
     id: "gallery-3",
     title: "Quiet Reading Corner",
-    image:
-      "https://images.unsplash.com/photo-1598300188992-fb5c3408c9a5?auto=format&fit=crop&w=800&q=80",
-    alt: "Minimalist neutral lounge sofa and framed artwork",
+    image: "/images/Rectangle 21 (1).png",
+    alt: "Warm sitting area with tailored grey sofa, oak console, and framed art",
   },
   {
     id: "gallery-4",
     title: "Serene Primary Suite",
-    image:
-      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80",
-    alt: "Calm luxury bedroom with upholstered headboard and soft linens",
+    image: "/images/Rectangle 22.png",
+    alt: "Calm luxury bedroom with upholstered bed frame and paneled walls",
   },
 ];

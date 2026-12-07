@@ -38,7 +38,11 @@ export default function ProductCard({
           alt={product.alt}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          className={
+            product.cutout
+              ? "object-contain p-7 mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              : "object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          }
         />
 
         <button

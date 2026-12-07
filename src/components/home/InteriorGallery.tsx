@@ -17,13 +17,13 @@ export default function InteriorGallery() {
   return (
     <section className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto grid w-full max-w-[1380px] grid-cols-1 gap-4 px-5 sm:px-8 md:grid-cols-12 lg:gap-5 lg:px-12">
-        {/* Left Tall Anchor Image */}
+        {/* Left Square Anchor Image (640x640) */}
         <motion.div
           variants={slideFromLeft}
           initial="hidden"
           whileInView="visible"
           viewport={DEFAULT_VIEWPORT}
-          className="group relative aspect-[4/3.6] w-full overflow-hidden bg-[#F4F2EF] md:col-span-6 md:aspect-auto md:min-h-[460px]"
+          className="group relative aspect-square w-full overflow-hidden bg-[#F4F2EF] md:col-span-6"
         >
           <Image
             src={primary.image}
@@ -34,7 +34,7 @@ export default function InteriorGallery() {
           />
         </motion.div>
 
-        {/* Right Asymmetric Stack */}
+        {/* Right Asymmetric Stack (640x310 + two 310x310) */}
         <motion.div
           variants={staggerContainer(0.1, 0.05)}
           initial="hidden"
@@ -44,7 +44,7 @@ export default function InteriorGallery() {
         >
           <motion.div
             variants={slideFromRight}
-            className="group relative col-span-2 aspect-[16/9] w-full overflow-hidden bg-[#F4F2EF]"
+            className="group relative col-span-2 aspect-[640/310] w-full overflow-hidden bg-[#F4F2EF]"
           >
             <Image
               src={topRight.image}
@@ -57,7 +57,7 @@ export default function InteriorGallery() {
 
           <motion.div
             variants={fadeUp}
-            className="group relative col-span-1 aspect-[4/3.2] w-full overflow-hidden bg-[#F4F2EF]"
+            className="group relative col-span-1 aspect-square w-full overflow-hidden bg-[#F4F2EF]"
           >
             <Image
               src={bottomLeft.image}
@@ -70,7 +70,7 @@ export default function InteriorGallery() {
 
           <motion.div
             variants={fadeUp}
-            className="group relative col-span-1 aspect-[4/3.2] w-full overflow-hidden bg-[#F4F2EF]"
+            className="group relative col-span-1 aspect-square w-full overflow-hidden bg-[#F4F2EF]"
           >
             <Image
               src={bottomRight.image}

@@ -78,13 +78,15 @@ export default function SignatureCollections() {
               className="w-[74%] shrink-0 snap-start sm:w-[46%] lg:w-[30.8%]"
             >
               <Link href={item.href} className="group block">
-                <div className="relative aspect-[4/4.85] w-full overflow-hidden bg-[#F4F2EF]">
+                <div className="relative aspect-[420/557] w-full overflow-hidden bg-[#F4F2EF]">
                   <Image
                     src={item.image}
                     alt={item.alt}
                     fill
                     sizes="(max-width: 640px) 74vw, (max-width: 1024px) 46vw, 31vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
+                      item.cropTop ? "object-top" : "object-center"
+                    }`}
                   />
 
                   <div
