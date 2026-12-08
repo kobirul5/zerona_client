@@ -71,7 +71,7 @@ export default function SignatureCollections() {
           viewport={DEFAULT_VIEWPORT}
           className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] sm:gap-5 [&::-webkit-scrollbar]:hidden"
         >
-          {SIGNATURE_COLLECTIONS.map((item, index) => (
+          {SIGNATURE_COLLECTIONS.map((item) => (
             <motion.div
               key={item.id}
               variants={fadeUp}
@@ -89,22 +89,12 @@ export default function SignatureCollections() {
                     }`}
                   />
 
-                  <div
-                    className={`absolute inset-0 transition-colors duration-300 ${
-                      index === 0
-                        ? "bg-black/20 group-hover:bg-black/30"
-                        : "bg-black/0 group-hover:bg-black/25"
-                    }`}
-                  />
+                  <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/25" />
 
                   <motion.span
                     aria-hidden="true"
                     transition={{ duration: 0.3, ease: LUXURY_EASE }}
-                    className={`absolute left-1/2 top-1/2 inline-grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[#1A1A1A] shadow-md transition-all duration-300 ${
-                      index === 0
-                        ? "scale-100 opacity-100 group-hover:scale-105"
-                        : "scale-90 opacity-0 group-hover:scale-100 group-hover:opacity-100"
-                    }`}
+                    className="absolute left-1/2 top-1/2 inline-grid size-14 -translate-x-1/2 -translate-y-1/2 scale-90 place-items-center rounded-full bg-white text-[#1A1A1A] opacity-0 shadow-md transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"
                   >
                     <ArrowUpRight className="size-5" strokeWidth={1.6} />
                   </motion.span>
